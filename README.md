@@ -2,6 +2,18 @@
 
 A pipeline that takes a restaurant's menu, modifiers, table layout, branding and images from a design on a screen to a **live point-of-sale terminal**, safely and repeatably, without anyone re-keying it by hand.
 
+**In short**
+
+- Takes a restaurant menu designed in a web app and puts it onto a live POS terminal without re-keying.
+- Every deploy is planned and dry-run first; the full change set is previewed and nothing is written.
+- Writes happen behind an exclusive lock, an allow-listed target and a verified backup, in one transaction.
+- Any failed statement rolls the whole run back, so the target is left unchanged.
+- Afterwards the POS is restarted and the end state is verified.
+
+![Dry run and rollback](docs/screenshots/06-dry-run-and-rollback.png)
+
+*Illustrative, synthetic output (fictional restaurant, generic table names): a dry-run diff, then a failed apply that rolls back.*
+
 > **Source is private.** The engine is tied to a POS vendor's proprietary system, so the code cannot be published. This repository is a code-free showcase: a description of what the engine does and guarantees, plus screenshots of the web designer on **invented data (a fictional "Harbor Grill")**. No customer data appears anywhere.
 
 ## Why it exists
@@ -87,6 +99,8 @@ total wall-clock             : 23 seconds
 
 ## By the numbers
 
+*Figures come from the private repository; the code is not public, so they cannot be checked from here.*
+
 - **304 menu items** (25 groups, 3 categories) deployed in **23 seconds**: 1,020 statements, **0 failed**, 2,353 rows written, then the POS restarted and confirmed.
 - Time from pressing Send to a **live, usable terminal** across seven timed runs: about **68 to 81 seconds**. Most of that is the POS itself restarting, not the data write (in one breakdown, the data write took about 2 seconds).
 - **More than 1,200 saved restaurant setups** carried over from the predecessor tools.
@@ -97,12 +111,10 @@ total wall-clock             : 23 seconds
 
 | | |
 |---|---|
-| ![Menu editor](docs/screenshots/01-menu-editor.png) | ![Group view](docs/screenshots/02-menu-group-view.png) |
-| Keyboard-first menu editor | Items with attached modifier templates |
-| ![Modifier templates](docs/screenshots/03-modifier-templates.png) | ![Branding](docs/screenshots/04-branding-generator.png) |
-| Modifier sections with min/max rules | Branding: palette, sidebar and background art |
-
-![Item images](docs/screenshots/05-item-image-generator.png)
+| ![Group view](docs/screenshots/02-menu-group-view.png) | ![Modifier templates](docs/screenshots/03-modifier-templates.png) |
+| Keyboard-first menu editor, items with modifier templates | Modifier sections with min/max rules |
+| ![Branding](docs/screenshots/04-branding-generator.png) | ![Item images](docs/screenshots/05-item-image-generator.png) |
+| Branding: palette, sidebar and background art | Item image generation |
 
 The deploy screen and its POS-style preview screens are not shown, because they depict the vendor's own system.
 
