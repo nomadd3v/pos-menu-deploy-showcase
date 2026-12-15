@@ -122,6 +122,12 @@ The deploy screen and its POS-style preview screens are not shown, because they 
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Zustand and Zod for the designer; Python / Flask for the deploy engine, importer, generator and simulator; SQL; Supabase (Postgres) for saved setups; Anthropic API and image-generation APIs for menu extraction, branding and item art; Node test runner and pytest.
 
+## Development history
+
+This public copy starts with a fresh history. The product was built in a private repository; this card is generated from that repository's git log (all branches) and GitHub's language stats on 2026-12-14.
+
+![Development history](docs/development-history.svg)
+
 ## Licence
 
 All rights reserved. This showcase is shown for portfolio review. Author: Aaron Neece.
