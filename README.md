@@ -102,10 +102,9 @@ total wall-clock             : 23 seconds
 *Figures come from the private repository; the code is not public, so they cannot be checked from here.*
 
 - **304 menu items** (25 groups, 3 categories) deployed in **23 seconds**: 1,020 statements, **0 failed**, 2,353 rows written, then the POS restarted and confirmed.
-- Time from pressing Send to a **live, usable terminal** across seven timed runs: about **68 to 81 seconds**. Most of that is the POS itself restarting, not the data write (in one breakdown, the data write took about 2 seconds).
 - **More than 1,200 saved restaurant setups** carried over from the predecessor tools.
 - **208 automated tests passing** (27 TypeScript, 108 service, 73 operator tooling), plus a separate simulator suite.
-- Built in about 5.5 months (235 commits).
+- Built over about 6.7 months (358 commits, May 13 to Dec 3, 2026, all branches; see the development history card below).
 
 ## The designer (synthetic data)
 
